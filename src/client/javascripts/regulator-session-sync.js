@@ -1,3 +1,13 @@
+/**
+ * Keeps every open tab of the service signed in or out together.
+ *
+ * A page with a `/logout` link is treated as signed in. Signing out (clicking
+ * that link, or landing on `/signed-out`) sets a flag in `localStorage`, which
+ * all tabs on the origin share. Other tabs receive a `storage` event for it and
+ * follow the logout link. A tab brought back into view also checks the flag,
+ * and re-fetches its own page to catch a session that ended server-side.
+ */
+
 /* global localStorage */
 const STORAGE_KEY = 'regulator-auth-revoked'
 const LOGOUT_LINK_SELECTOR = 'a[href*="/logout"]'
