@@ -15,7 +15,7 @@ const govukFrontendPath = path.dirname(
   require.resolve('govuk-frontend/package.json')
 )
 const wrcPath = path.dirname(
-  require.resolve('waste-regulator-components-fe/package.json')
+  require.resolve('@defra/waste-regulator-components-fe/package.json')
 )
 
 const ruleTypeAssetResource = 'asset/resource'

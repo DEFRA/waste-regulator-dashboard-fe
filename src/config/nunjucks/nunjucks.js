@@ -12,7 +12,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 const nunjucksEnvironment = nunjucks.configure(
   [
     'node_modules/govuk-frontend/dist/',
-    'node_modules/waste-regulator-components-fe/dist',
+    'node_modules/@defra/waste-regulator-components-fe/dist',
     path.resolve(dirname, '../../server/common/templates')
   ],
   {

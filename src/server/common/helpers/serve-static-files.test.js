@@ -10,7 +10,9 @@ import { serveStaticFiles } from './serve-static-files.js'
 
 const require = createRequire(import.meta.url)
 const wrcAssetsImagesDir = path.join(
-  path.dirname(require.resolve('waste-regulator-components-fe/package.json')),
+  path.dirname(
+    require.resolve('@defra/waste-regulator-components-fe/package.json')
+  ),
   'dist/wrc/assets/images'
 )
 
