@@ -84,7 +84,6 @@
     "autoprefixer": "10.5.0",
     "babel-loader": "10.1.1",
     "cheerio": "1.2.0",
-    "clean-webpack-plugin": "4.0.0",
     "copy-webpack-plugin": "14.0.0",
     "cross-env": "10.1.0",
     "eslint": "9.39.4",
@@ -107,18 +106,10 @@
     "webpack-cli": "6.0.1"
   },
   "overrides": {
-    "cross-spawn@6": "6.0.7",
-    "cross-spawn@7": "7.1.0",
-    "fast-uri": "^3.1.9",
-    "minimatch": "^11.0.8",
-    "@hapi/content": "^6.0.3",
     "@hapi/joi": "npm:joi@^17.13.9",
-    "joi": "^17.13.9",
     "hapi-pulse": {
       "joi": "^18.3.1"
     },
-    "vite": "^8.3.8",
-    "terser": "^5.51.3",
-    "serialize-javascript": "^7.1.3"
+    "minimatch": "^11.0.8"
   }
 }
