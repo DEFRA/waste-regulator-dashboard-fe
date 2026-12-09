@@ -2,7 +2,6 @@ import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import path from 'path'
 import CopyPlugin from 'copy-webpack-plugin'
-import { CleanWebpackPlugin } from 'clean-webpack-plugin'
 import TerserPlugin from 'terser-webpack-plugin'
 import { WebpackAssetsManifest } from 'webpack-assets-manifest'
 
@@ -13,6 +12,9 @@ const dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const govukFrontendPath = path.dirname(
   require.resolve('govuk-frontend/package.json')
+)
+const wrcPath = path.dirname(
+  require.resolve('@defra/waste-regulator-components-fe/package.json')
 )
 
 const ruleTypeAssetResource = 'asset/resource'
@@ -45,6 +47,7 @@ export default {
         : 'javascripts/[name].js',
 
     path: path.join(dirname, '.public'),
+    clean: true,
     publicPath: '/public/',
     libraryTarget: 'module',
     module: true
@@ -93,7 +96,8 @@ export default {
               sassOptions: {
                 loadPaths: [
                   path.join(dirname, 'src/client/stylesheets'),
-                  path.join(dirname, 'src/server/common/components'),
+                  dirname,
+                  path.join(dirname, 'node_modules'),
                   path.join(dirname, 'src/server/common/templates/partials')
                 ],
                 quietDeps: true,
@@ -157,15 +161,17 @@ export default {
     usedExports: true
   },
   plugins: [
-    new CleanWebpackPlugin({
-      cleanStaleWebpackAssets: false
-    }),
     new WebpackAssetsManifest(),
     new CopyPlugin({
       patterns: [
         {
           from: path.join(govukFrontendPath, 'dist/govuk/assets'),
           to: 'assets'
+        },
+        {
+          from: path.join(wrcPath, 'dist/wrc/assets'),
+          to: 'assets',
+          force: true
         },
         {
           from: path.join(dirname, 'src/client/assets'),
