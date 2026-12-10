@@ -154,6 +154,24 @@ describe('#homeController', () => {
       )
     })
 
+    test('Should group the tasks under "Data submissions" and "People applications"', async () => {
+      const { result } = await getHomeAsAuthenticatedUser(server)
+
+      expect(result).toEqual(
+        expect.stringContaining(
+          '<h2 class="govuk-heading-l">Data submissions</h2>'
+        )
+      )
+      expect(result).toEqual(
+        expect.stringContaining(
+          '<h2 class="govuk-heading-l">People applications</h2>'
+        )
+      )
+      expect(result.indexOf('People applications')).toBeLessThan(
+        result.indexOf('/regulators/applications')
+      )
+    })
+
     test('Should render "Manage registration submissions" link', async () => {
       const { result } = await getHomeAsAuthenticatedUser(server)
 
