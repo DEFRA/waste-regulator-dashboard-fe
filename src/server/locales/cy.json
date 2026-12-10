@@ -45,6 +45,10 @@
   "home": {
     "pageTitle": "pEPR: Gwasanaeth Rheoleiddio GOV.UK",
     "heading": "pEPR: Gwasanaeth Rheoleiddio",
+    "groups": {
+      "dataSubmissions": "Data submissions",
+      "peopleApplications": "People applications"
+    },
     "tasks": {
       "manageAccount": {
         "link": "Rheoli eich cyfrif",
