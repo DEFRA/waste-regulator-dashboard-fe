@@ -1,17 +1,16 @@
 {% extends 'layouts/page.njk' %}
-{% from "govuk/components/button/macro.njk" import govukButton %}
 
 {#- One card per task. The whole card is the link's target, through the
     link's ::after, so each card has one link and needs no JavaScript. -#}
 {% macro taskCard(task, href, headingLevel = 3) %}
   <li class="govuk-grid-column-one-third app-card-group__item">
     <div class="app-card">
-      <h{{ headingLevel }} class="govuk-heading-m app-card__heading">
+      <h{{ headingLevel }} class="govuk-heading-m govuk-!-margin-bottom-3">
         <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ href }}">
           {{ homeI18n.t('tasks.' ~ task ~ '.link') }}
         </a>
       </h{{ headingLevel }}>
-      <p class="govuk-body app-card__description">{{ homeI18n.t('tasks.' ~ task ~ '.description') }}</p>
+      <p class="govuk-body govuk-!-margin-bottom-0">{{ homeI18n.t('tasks.' ~ task ~ '.description') }}</p>
     </div>
   </li>
 {% endmacro %}
@@ -21,7 +20,7 @@
     <h1 class="govuk-visually-hidden">{{ heading }}</h1>
 
     <h2 class="govuk-heading-l">{{ homeI18n.t('groups.dataSubmissions') }}</h2>
-    <ul class="govuk-grid-row app-card-group" role="list">
+    <ul class="govuk-list govuk-grid-row app-card-group">
       {{ taskCard('manageRegistrationSubmissions', azureBaseUrl ~ '/regulators/manage-registration-submissions') }}
       {{ taskCard('managePackagingDataSubmissions', azureBaseUrl ~ '/regulators/manage-packaging-data-submissions') }}
       {{ taskCard('manageOrganisationDetails', azureBaseUrl ~ '/regulators/manage-registrations') }}
@@ -33,7 +32,7 @@
     <hr class="govuk-section-break govuk-section-break--l">
 
     <h2 class="govuk-heading-l">{{ homeI18n.t('groups.peopleApplications') }}</h2>
-    <ul class="govuk-grid-row app-card-group" role="list">
+    <ul class="govuk-list govuk-grid-row app-card-group">
       {{ taskCard('manageApplications', azureBaseUrl ~ '/regulators/applications') }}
       {{ taskCard('manageOrganisationApprovedPerson', azureBaseUrl ~ '/regulators/regulator-search-page') }}
     </ul>
@@ -41,7 +40,7 @@
     {% if isRegulatorAdmin %}
       <hr class="govuk-section-break govuk-section-break--l">
 
-      <ul class="govuk-grid-row app-card-group" role="list">
+      <ul class="govuk-list govuk-grid-row app-card-group">
         {{ taskCard('manageAccount', azureBaseUrl ~ '/regulators/manage-account/manage', 2) }}
       </ul>
     {% endif %}

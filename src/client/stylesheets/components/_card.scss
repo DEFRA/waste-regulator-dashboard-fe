@@ -1,28 +1,15 @@
 @use "govuk-frontend" as *;
 
-// Task cards on the home page, grouped in rows. The whole card is the link's
-// target, through the link's own ::after, so there is one link per card and
-// no JavaScript.
+// Task cards on the home page. The whole card is the link's target, through
+// the link's ::after, so each card has one link and needs no JavaScript. The
+// link keeps the GOV.UK link focus style.
 .app-card-group {
   display: flex;
   flex-wrap: wrap;
-  margin-bottom: govuk-spacing(3);
-  padding: 0;
-  list-style: none;
-
-  @include govuk-media-query($until: tablet) {
-    margin-bottom: govuk-spacing(6);
-  }
 }
 
 .app-card-group__item {
   display: flex;
-  margin-bottom: 0;
-  list-style: none;
-
-  @include govuk-media-query($until: tablet) {
-    flex: 0 0 100%;
-  }
 }
 
 .app-card {
@@ -34,45 +21,18 @@
   border-bottom-width: 5px;
   background-color: govuk-colour("white");
 
-  &:hover,
-  &:active {
+  &:hover {
     border-color: govuk-colour("black", $variant: "tint-50");
 
     .app-card__link {
       color: govuk-functional-colour(link-hover);
-      text-decoration: none;
+      @include govuk-link-hover-decoration;
     }
   }
-
-  &:active {
-    transform: translateY(1px);
-  }
-
-  // The card is the link's target, so it also shows the focus colour round
-  // its edge.
-  &:focus-within {
-    outline: $govuk-focus-width solid govuk-functional-colour(focus);
-    outline-offset: 0;
-  }
 }
 
-.app-card__heading {
-  margin-top: 0;
-  margin-bottom: govuk-spacing(3);
-}
-
-.app-card__link {
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
-
-  &:focus {
-    @include govuk-focused-text;
-  }
-}
-
-.app-card__description {
-  margin-bottom: 0;
+.app-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
