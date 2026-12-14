@@ -6,13 +6,123 @@
  * all tabs on the origin share. Other tabs receive a `storage` event for it and
  * follow the logout link. A tab brought back into view also checks the flag,
  * and re-fetches its own page to catch a session that ended server-side.
+ *
+ * When `/signed-out` receives a `returnTo` query parameter (used to complete
+ * chained sibling-app logouts), it redirects only to allowlisted signed-out
+ * paths on the same origin, or between `localhost`/`127.0.0.1` in local dev.
  */
 
 /* global localStorage */
 const STORAGE_KEY = 'regulator-auth-revoked'
 const LOGOUT_LINK_SELECTOR = 'a[href*="/logout"]'
+const LOCALHOST_HOSTNAMES = new Set(['localhost', '127.0.0.1'])
+const LOCALHOST_ORIGIN_BASES = new Map([
+  ['http://localhost', 'http://localhost'],
+  ['https://localhost', 'https://localhost'],
+  ['http://127.0.0.1', 'http://127.0.0.1'],
+  ['https://127.0.0.1', 'https://127.0.0.1']
+])
+const ALLOWED_RETURN_PATHS = [
+  '/signed-out',
+  '/dashboard/signed-out',
+  '/manage-waste-dashboard/signed-out',
+  '/certificates-of-compliance/signed-out',
+  '/packaging-waste-regulators/signed-out'
+]
+const ALLOWED_LANG_QUERIES = new Map([
+  ['cy', '?lang=cy'],
+  ['en', '?lang=en']
+])
+const DIGIT_CHARS = new Map([
+  ['0', '0'],
+  ['1', '1'],
+  ['2', '2'],
+  ['3', '3'],
+  ['4', '4'],
+  ['5', '5'],
+  ['6', '6'],
+  ['7', '7'],
+  ['8', '8'],
+  ['9', '9']
+])
 
 let logoutUrl = '/logout'
+
+function parseHttpUrl(rawUrl) {
+  if (!rawUrl) {
+    return null
+  }
+
+  try {
+    const parsed = new URL(rawUrl)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+      ? parsed
+      : null
+  } catch {
+    return null
+  }
+}
+
+// Reconstruct redirect targets exclusively from hardcoded literals
+// (path, lang query, protocol, hostname, and port digits) so no tainted
+// query-string data reaches window.location.replace (CodeQL XSS/open-redirect).
+function getAllowedReturnPath(pathname) {
+  const normalised = pathname.endsWith('/') ? pathname.slice(0, -1) : pathname
+  return ALLOWED_RETURN_PATHS.find((allowed) => allowed === normalised) ?? null
+}
+
+function getAllowedLangQuery(lang) {
+  return ALLOWED_LANG_QUERIES.get(lang) ?? ''
+}
+
+function formatLocalPort(rawPort) {
+  if (!rawPort) {
+    return ''
+  }
+
+  let cleanPort = ':'
+  for (const char of rawPort) {
+    cleanPort += DIGIT_CHARS.get(char)
+  }
+  return cleanPort
+}
+
+function buildLocalDevReturnToUrl(parsed, safePath) {
+  const originBase = LOCALHOST_ORIGIN_BASES.get(
+    `${parsed.protocol}//${parsed.hostname}`
+  )
+  const port = formatLocalPort(parsed.port)
+
+  return `${originBase}${port}${safePath}`
+}
+
+function getSafeReturnToUrl(rawReturnTo) {
+  const parsed = parseHttpUrl(rawReturnTo)
+  if (!parsed) {
+    return null
+  }
+
+  const allowedPath = getAllowedReturnPath(parsed.pathname)
+  if (!allowedPath) {
+    return null
+  }
+
+  const safePath = `${allowedPath}${getAllowedLangQuery(parsed.searchParams.get('lang'))}`
+  const { origin: currentOrigin, hostname: currentHostname } = window.location
+
+  if (currentOrigin && parsed.origin === currentOrigin) {
+    return safePath
+  }
+
+  if (
+    LOCALHOST_HOSTNAMES.has(currentHostname) &&
+    LOCALHOST_HOSTNAMES.has(parsed.hostname)
+  ) {
+    return buildLocalDevReturnToUrl(parsed, safePath)
+  }
+
+  return null
+}
 
 function markAuthRevoked() {
   try {
@@ -78,8 +188,9 @@ export function initRegulatorSessionSync() {
     markAuthRevoked()
 
     const returnTo = new URLSearchParams(window.location.search).get('returnTo')
-    if (returnTo && /^https?:\/\//i.test(returnTo)) {
-      window.location.replace(returnTo)
+    const safeReturnTo = getSafeReturnToUrl(returnTo)
+    if (safeReturnTo) {
+      window.location.replace(safeReturnTo)
     }
     return
   }

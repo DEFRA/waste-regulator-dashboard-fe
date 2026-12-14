@@ -83,7 +83,6 @@
     "@vitest/coverage-v8": "4.1.12",
     "autoprefixer": "10.5.0",
     "babel-loader": "10.1.1",
-    "cheerio": "1.2.0",
     "copy-webpack-plugin": "14.0.0",
     "cross-env": "10.1.0",
     "eslint": "9.39.4",
@@ -110,6 +109,7 @@
     "hapi-pulse": {
       "joi": "^18.3.1"
     },
-    "minimatch": "^11.0.8"
+    "minimatch": "^11.0.8",
+    "css-what": "^8.1.0"
   }
 }
