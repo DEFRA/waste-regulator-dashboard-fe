@@ -1,66 +1,48 @@
 {% extends 'layouts/page.njk' %}
-{% from "govuk/components/button/macro.njk" import govukButton %}
+
+{#- One card per task. The whole card is the link's target, through the
+    link's ::after, so each card has one link and needs no JavaScript. -#}
+{% macro taskCard(task, href, headingLevel = 3) %}
+  <li class="govuk-grid-column-one-third app-card-group__item">
+    <div class="app-card">
+      <h{{ headingLevel }} class="govuk-heading-m govuk-!-margin-bottom-3">
+        <a class="govuk-link govuk-link--no-visited-state app-card__link" href="{{ href }}">
+          {{ homeI18n.t('tasks.' ~ task ~ '.link') }}
+        </a>
+      </h{{ headingLevel }}>
+      <p class="govuk-body govuk-!-margin-bottom-0">{{ homeI18n.t('tasks.' ~ task ~ '.description') }}</p>
+    </div>
+  </li>
+{% endmacro %}
 
 {% block content %}
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <div class="govuk-body" data-testid="regulator-home__content">
-        {% if isRegulatorAdmin %}
-          <div class="govuk-!-margin-bottom-2">
-            <a class="govuk-link govuk-link--no-visited-state govuk-body-l govuk-!-font-weight-bold" href="{{ azureBaseUrl ~ '/regulators/manage-account/manage' }}">
-              {{ homeI18n.t('tasks.manageAccount.link') }}
-            </a>
-          </div>
-          <p class="govuk-body">{{ homeI18n.t('tasks.manageAccount.description') }}</p>
-        {% endif %}
+  <div data-testid="regulator-home__content">
+    <h1 class="govuk-visually-hidden">{{ heading }}</h1>
 
-        <div class="govuk-!-margin-bottom-2">
-          <a class="govuk-link govuk-link--no-visited-state govuk-body-l govuk-!-font-weight-bold" href="{{ azureBaseUrl ~ '/regulators/applications' }}">
-            {{ homeI18n.t('tasks.manageApplications.link') }}
-          </a>
-        </div>
-        <p class="govuk-body">{{ homeI18n.t('tasks.manageApplications.description') }}</p>
+    <h2 class="govuk-heading-l">{{ homeI18n.t('groups.dataSubmissions') }}</h2>
+    <ul class="govuk-list govuk-grid-row app-card-group">
+      {{ taskCard('manageRegistrationSubmissions', azureBaseUrl ~ '/regulators/manage-registration-submissions') }}
+      {{ taskCard('managePackagingDataSubmissions', azureBaseUrl ~ '/regulators/manage-packaging-data-submissions') }}
+      {{ taskCard('manageOrganisationDetails', azureBaseUrl ~ '/regulators/manage-registrations') }}
+      {% if features.certificateOfCompliance %}
+        {{ taskCard('certificatesOfCompliance', localeUrl(certificateOfComplianceBaseUrl ~ '/certificates-of-compliance')) }}
+      {% endif %}
+    </ul>
 
-        <div class="govuk-!-margin-bottom-2">
-          <a class="govuk-link govuk-link--no-visited-state govuk-body-l govuk-!-font-weight-bold" href="{{ azureBaseUrl ~ '/regulators/manage-registration-submissions' }}">
-            {{ homeI18n.t('tasks.manageRegistrationSubmissions.link') }}
-          </a>
-        </div>
-        <p class="govuk-body">{{ homeI18n.t('tasks.manageRegistrationSubmissions.description') }}</p>
+    <hr class="govuk-section-break govuk-section-break--l">
 
-        <div class="govuk-!-margin-bottom-2">
-          <a class="govuk-link govuk-link--no-visited-state govuk-body-l govuk-!-font-weight-bold" href="{{ azureBaseUrl ~ '/regulators/manage-packaging-data-submissions' }}">
-            {{ homeI18n.t('tasks.managePackagingDataSubmissions.link') }}
-          </a>
-        </div>
-        <p class="govuk-body">{{ homeI18n.t('tasks.managePackagingDataSubmissions.description') }}</p>
+    <h2 class="govuk-heading-l">{{ homeI18n.t('groups.peopleApplications') }}</h2>
+    <ul class="govuk-list govuk-grid-row app-card-group">
+      {{ taskCard('manageApplications', azureBaseUrl ~ '/regulators/applications') }}
+      {{ taskCard('manageOrganisationApprovedPerson', azureBaseUrl ~ '/regulators/regulator-search-page') }}
+    </ul>
 
-        <div class="govuk-!-margin-bottom-2">
-          <a class="govuk-link govuk-link--no-visited-state govuk-body-l govuk-!-font-weight-bold" href="{{ azureBaseUrl ~ '/regulators/manage-registrations' }}">
-            {{ homeI18n.t('tasks.manageOrganisationDetails.link') }}
-          </a>
-        </div>
-        <p class="govuk-body">{{ homeI18n.t('tasks.manageOrganisationDetails.description') }}</p>
+    {% if isRegulatorAdmin %}
+      <hr class="govuk-section-break govuk-section-break--l">
 
-        <div class="govuk-!-margin-bottom-2">
-          <a class="govuk-link govuk-link--no-visited-state govuk-body-l govuk-!-font-weight-bold" href="{{ azureBaseUrl ~ '/regulators/regulator-search-page' }}">
-            {{ homeI18n.t('tasks.manageOrganisationApprovedPerson.link') }}
-          </a>
-        </div>
-        <p class="govuk-body">{{ homeI18n.t('tasks.manageOrganisationApprovedPerson.description') }}</p>
-
-        {% if features.certificateOfCompliance %}
-          <div class="govuk-!-margin-bottom-2">
-            <a class="govuk-link govuk-link--no-visited-state govuk-body-l govuk-!-font-weight-bold" href="{{ localeUrl(certificateOfComplianceBaseUrl ~ '/certificates-of-compliance') }}">
-              {{ homeI18n.t('tasks.certificatesOfCompliance.link') }}
-            </a>
-          </div>
-          <p class="govuk-body">{{ homeI18n.t('tasks.certificatesOfCompliance.description') }}</p>
-        {% endif %}
-      </div>
-
-    </div>
+      <ul class="govuk-list govuk-grid-row app-card-group">
+        {{ taskCard('manageAccount', azureBaseUrl ~ '/regulators/manage-account/manage', 2) }}
+      </ul>
+    {% endif %}
   </div>
-
 {% endblock %}
-

@@ -45,6 +45,10 @@
   "home": {
     "pageTitle": "pEPR: Regulators' Service  - GOV.UK",
     "heading": "pEPR: Regulators' Service",
+    "groups": {
+      "dataSubmissions": "Data submissions",
+      "peopleApplications": "People applications"
+    },
     "tasks": {
       "manageAccount": {
         "link": "Manage your account",
