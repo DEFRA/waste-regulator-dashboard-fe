@@ -60,8 +60,7 @@
     "blankie": "5.0.0",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
-    "cssnano": "7.1.9",
-    "cssnano-preset-default": "7.0.17",
+    "cssnano": "10.1.1",
     "date-fns": "4.2.1",
     "dotenv": "17.4.2",
     "global-agent": "3.0.0",
@@ -75,7 +74,6 @@
     "nunjucks": "3.2.4",
     "pino": "10.3.1",
     "pino-pretty": "13.1.3",
-    "semver": "7.8.1",
     "undici": "7.30.3"
   },
   "devDependencies": {
@@ -109,7 +107,6 @@
     "hapi-pulse": {
       "joi": "^18.3.1"
     },
-    "minimatch": "^11.0.8",
-    "css-what": "^8.1.0"
+    "minimatch": "^11.0.8"
   }
 }
